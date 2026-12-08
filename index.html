@@ -553,6 +553,14 @@
             <span class="option-val">＋2,000円／1トラック</span>
           </div>
           <div class="option-row">
+            <span class="option-label">ハモリ生成（ワンコーラス）</span>
+            <span class="option-val">＋1,000円／1トラック</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">ハモリ生成（ショート動画・1分以下）</span>
+            <span class="option-val">＋500円／1トラック</span>
+          </div>
+          <div class="option-row">
             <span class="option-label">コラボ（人数追加）</span>
             <span class="option-val">1人追加につき＋50%</span>
           </div>
@@ -596,11 +604,11 @@
           <div class="sim-field">
             <label class="field-label" for="planSelect">プラン選択</label>
             <select id="planSelect">
-              <option value="8000" data-name="基本：フルコーラス（8,000円〜）">基本：フルコーラス（8,000円〜）</option>
-              <option value="5000" data-name="基本：ワンコーラス（5,000円〜）">基本：ワンコーラス（5,000円〜）</option>
-              <option value="3000" data-name="基本：ショート動画（3,000円〜）">基本：ショート動画（3,000円〜）</option>
-              <option value="3000" data-name="単品：ボーカルEDITのみ（3,000円）">単品：ボーカルEDITのみ（3,000円）</option>
-              <option value="5000" data-name="単品：MIX・マスタリングのみ（5,000円〜）">単品：MIX・マスタリングのみ（5,000円〜）</option>
+              <option value="8000" data-name="基本：フルコーラス（8,000円〜）" data-harmony-rate="2000">基本：フルコーラス（8,000円〜）</option>
+              <option value="5000" data-name="基本：ワンコーラス（5,000円〜）" data-harmony-rate="1000">基本：ワンコーラス（5,000円〜）</option>
+              <option value="3000" data-name="基本：ショート動画（3,000円〜）" data-harmony-rate="500">基本：ショート動画（3,000円〜）</option>
+              <option value="3000" data-name="単品：ボーカルEDITのみ（3,000円）" data-harmony-rate="2000">単品：ボーカルEDITのみ（3,000円）</option>
+              <option value="5000" data-name="単品：MIX・マスタリングのみ（5,000円〜）" data-harmony-rate="2000">単品：MIX・マスタリングのみ（5,000円〜）</option>
             </select>
           </div>
 
@@ -610,7 +618,7 @@
           </div>
 
           <div class="sim-field">
-            <label class="field-label" for="harmonyGen">ハモリ生成トラック数（＋2,000円／本）</label>
+            <label class="field-label" for="harmonyGen" id="harmonyGenLabel">ハモリ生成トラック数（＋2,000円／本）</label>
             <input id="harmonyGen" type="number" min="0" max="20" value="0" />
           </div>
 
@@ -652,6 +660,7 @@
     const planSelect = document.getElementById("planSelect");
     const extraTrackInput = document.getElementById("extraTrack");
     const harmonyGenInput = document.getElementById("harmonyGen");
+    const harmonyGenLabel = document.getElementById("harmonyGenLabel");
     const collabCountInput = document.getElementById("collabCount");
     const rush3DaysCheck = document.getElementById("rush3Days");
     const rush24HoursCheck = document.getElementById("rush24Hours");
@@ -660,12 +669,16 @@
     const copyFeedback = document.getElementById("copyFeedback");
 
     function calculateQuote() {
+      const selectedOption = planSelect.options[planSelect.selectedIndex];
       const basePrice = Number(planSelect.value) || 0;
+      const harmonyRate = Number(selectedOption.dataset.harmonyRate) || 2000;
       const extraTracks = Math.max(0, Number(extraTrackInput.value) || 0);
       const harmonyGens = Math.max(0, Number(harmonyGenInput.value) || 0);
       const collabs = Math.max(0, Number(collabCountInput.value) || 0);
 
-      const subtotal = basePrice + extraTracks * 1000 + harmonyGens * 2000;
+      harmonyGenLabel.textContent = `ハモリ生成トラック数（＋${harmonyRate.toLocaleString("ja-JP")}円／本）`;
+
+      const subtotal = basePrice + extraTracks * 1000 + harmonyGens * harmonyRate;
       const collabMultiplier = 1 + collabs * 0.5;
       let afterCollab = subtotal * collabMultiplier;
 
@@ -681,9 +694,10 @@
       totalPriceEl.textContent = finalPrice.toLocaleString("ja-JP") + suffix;
 
       return {
-        planName: planSelect.options[planSelect.selectedIndex].dataset.name,
+        planName: selectedOption.dataset.name,
         extraTracks,
         harmonyGens,
+        harmonyRate,
         collabs,
         rush3Days: rush3DaysCheck.checked,
         rush24Hours: rush24HoursCheck.checked,
@@ -702,7 +716,7 @@
         "【歌ってみたMIX 見積もり相談】",
         `・プラン：${q.planName}`,
         `・追加トラック：${q.extraTracks}本`,
-        `・ハモリ生成：${q.harmonyGens}本`,
+        `・ハモリ生成：${q.harmonyGens}本（＋${q.harmonyRate.toLocaleString("ja-JP")}円／本）`,
         `・コラボ追加：${q.collabs}人`,
         `・納期オプション：${q.rush24Hours ? "超特急（24時間以内・要相談）" : q.rush3Days ? "お急ぎ（3日以内）" : "通常（10日前後）"}`,
         `・概算金額：${q.totalText}`
