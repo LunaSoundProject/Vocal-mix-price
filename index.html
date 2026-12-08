@@ -298,6 +298,51 @@
       font-weight: bold;
     }
 
+    /* Portfolio */
+    .portfolio-card {
+      background: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .portfolio-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .portfolio-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .portfolio-btn {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .portfolio-btn:hover {
+      opacity: 0.92;
+    }
+
+    .portfolio-btn:active {
+      transform: scale(0.98);
+    }
+
     /* Quote Simulator */
     .simulator {
       margin-top: 32px;
@@ -360,4 +405,640 @@
     }
 
     .sim-checks {
-      display:
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #c9dceb;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .sim-result {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sim-total-label {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .sim-total-price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .copy-btn {
+      background: #ffffff;
+      color: var(--navy);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .copy-btn:hover {
+      opacity: 0.92;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: var(--navy);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
+    /* Contact / Mail Form */
+    .contact-box {
+      margin-top: 28px;
+      background: var(--bg-sub);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .contact-lead {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .contact-mail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .contact-mail-link {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-mail-link:hover {
+      text-decoration: underline;
+    }
+
+    .sub-btn {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #b8cad8;
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .sub-btn:hover {
+      background: var(--accent-light);
+    }
+
+    .sub-btn:active {
+      transform: scale(0.98);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-grid .form-field {
+      margin-bottom: 0;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #b8cad8;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .form-field textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .submit-mail-btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .submit-mail-btn:hover {
+      opacity: 0.92;
+    }
+
+    .submit-mail-btn:active {
+      transform: scale(0.98);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .form-feedback {
+      font-size: 0.82rem;
+      color: var(--navy);
+      font-weight: 700;
+      min-height: 1.2em;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--navy-dark);
+      color: #ffffff;
+      text-align: center;
+      padding: 20px 24px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title-group">
+        <h1>歌ってみた MIX 料金表</h1>
+        <div class="subtitle">VOCAL MIX PRICE LIST</div>
+      </div>
+      <div class="date-badge">※2026年12月現在の料金です</div>
+    </header>
+
+    <main class="content">
+      <!-- 1. 基本プラン -->
+      <section>
+        <h2 class="section-title">1. 基本プラン</h2>
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-tag">フルコーラス</div>
+            <div class="plan-price">8,000円〜</div>
+          </div>
+          <div class="plan-card">
+            <div class="plan-tag">ワンコーラス</div>
+            <div class="plan-price">5,000円〜</div>
+          </div>
+          <div class="plan-card">
+            <div class="plan-tag">ショート動画（1分以下）</div>
+            <div class="plan-price">3,000円〜</div>
+          </div>
+        </div>
+
+        <div class="include-box">
+          <div class="include-box-title">【基本プランに含まれる内容】</div>
+          <ul class="include-list">
+            <li>メインボーカル1トラック＋ハモリ1トラックまで</li>
+            <li>ボーカルEDIT（ノイズ除去・ピッチ＆タイミング補正）</li>
+            <li>MIX（音量・音質・空間調整）・マスタリング・音源全体のバランス調整</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. 単品プラン -->
+      <section>
+        <h2 class="section-title">2. 単品プラン</h2>
+        <div class="single-grid">
+          <div class="single-card">
+            <div class="single-name">ボーカルEDITのみ（1トラック）</div>
+            <div class="single-price">3,000円</div>
+          </div>
+          <div class="single-card">
+            <div class="single-name">MIX・マスタリングのみ</div>
+            <div class="single-price">5,000円〜</div>
+            <div class="single-note">
+              ※メイン1トラック＋ハモリ1トラックまで<br />
+              ※ボーカルEDITを含まないプランです。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. オプション・追加料金 -->
+      <section>
+        <h2 class="section-title">3. オプション・追加料金</h2>
+        <div class="option-box">
+          <div class="option-row">
+            <span class="option-label">トラック追加（ハモリ・コーラス等）</span>
+            <span class="option-val">＋1,000円／1トラック</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">ハモリ生成（フルコーラス）</span>
+            <span class="option-val">＋2,000円／1トラック</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">ハモリ生成（ワンコーラス）</span>
+            <span class="option-val">＋1,000円／1トラック</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">ハモリ生成（ショート動画・1分以下）</span>
+            <span class="option-val">＋500円／1トラック</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">エンコード</span>
+            <span class="option-val">＋1,000円</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">コラボ（人数追加）</span>
+            <span class="option-val">1人追加につき＋50%</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">お急ぎ納品（3日以内）</span>
+            <span class="option-val">＋30%</span>
+          </div>
+          <div class="option-row">
+            <span class="option-label">超特急（24時間以内）</span>
+            <span class="option-val">要相談</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 & 5 -->
+      <section class="two-col">
+        <div>
+          <h2 class="section-title">4. 納期・リテイク</h2>
+          <ul class="bullet-list">
+            <li>通常納期：10日前後</li>
+            <li>リテイク：3回まで無料（4回目以降 ＋1,000円／回）</li>
+            <li>当方の作業ミスによる修正は回数に含みません。</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="section-title">5. お支払い・その他</h2>
+          <ul class="bullet-list">
+            <li>お支払い：原則先払い（匿名決済対応）</li>
+            <li>お見積もり確定後の追加料金なし</li>
+            <li>ご予算に応じたご相談も可能・柔軟に対応いたします。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ポートフォリオ -->
+      <section aria-label="ポートフォリオ">
+        <h2 class="section-title">6. ポートフォリオ（制作実績）</h2>
+        <div class="portfolio-card">
+          <div>
+            <div class="portfolio-title">MIX実績再生リスト（YouTube）</div>
+            <div class="portfolio-desc">これまでのMIX制作サンプル・実績はこちらからご覧いただけます。</div>
+          </div>
+          <a
+            class="portfolio-btn"
+            href="https://youtube.com/playlist?list=PLiw44dQc2yC41TbSyoJuQlHG8G4yiV0aa&si=_skx3RU28HWUow1k"
+            target="_blank"
+            rel="noopener noreferrer"
+          >YouTube再生リストを見る</a>
+        </div>
+      </section>
+
+      <!-- 概算シミュレーター -->
+      <section class="simulator" aria-label="概算見積もりシミュレーター">
+        <div class="sim-title">概算見積もりシミュレーター</div>
+        <div class="sim-desc">※「超特急（24時間以内）」や個別ご相談内容が含まれる場合は目安金額となります。</div>
+
+        <div class="sim-controls">
+          <div class="sim-field">
+            <label class="field-label" for="planSelect">プラン選択</label>
+            <select id="planSelect">
+              <option value="8000" data-name="基本：フルコーラス（8,000円〜）" data-harmony-rate="2000">基本：フルコーラス（8,000円〜）</option>
+              <option value="5000" data-name="基本：ワンコーラス（5,000円〜）" data-harmony-rate="1000">基本：ワンコーラス（5,000円〜）</option>
+              <option value="3000" data-name="基本：ショート動画（3,000円〜）" data-harmony-rate="500">基本：ショート動画（3,000円〜）</option>
+              <option value="3000" data-name="単品：ボーカルEDITのみ（3,000円）" data-harmony-rate="2000">単品：ボーカルEDITのみ（3,000円）</option>
+              <option value="5000" data-name="単品：MIX・マスタリングのみ（5,000円〜）" data-harmony-rate="2000">単品：MIX・マスタリングのみ（5,000円〜）</option>
+            </select>
+          </div>
+
+          <div class="sim-field">
+            <label class="field-label" for="extraTrack">追加トラック数（＋1,000円／本）</label>
+            <input id="extraTrack" type="number" min="0" max="50" value="0" />
+          </div>
+
+          <div class="sim-field">
+            <label class="field-label" for="harmonyGen" id="harmonyGenLabel">ハモリ生成トラック数（＋2,000円／本）</label>
+            <input id="harmonyGen" type="number" min="0" max="20" value="0" />
+          </div>
+
+          <div class="sim-field">
+            <label class="field-label" for="collabCount">コラボ追加人数（1人につき＋50%）</label>
+            <input id="collabCount" type="number" min="0" max="20" value="0" />
+          </div>
+        </div>
+
+        <div class="sim-checks">
+          <label class="check-item">
+            <input id="encodeOption" type="checkbox" />
+            <span>エンコード（＋1,000円）</span>
+          </label>
+          <label class="check-item">
+            <input id="rush3Days" type="checkbox" />
+            <span>お急ぎ納品（3日以内：＋30%）</span>
+          </label>
+          <label class="check-item">
+            <input id="rush24Hours" type="checkbox" />
+            <span>超特急（24時間以内：要相談・目安として＋50%で試算）</span>
+          </label>
+        </div>
+
+        <div class="sim-result">
+          <div>
+            <div class="sim-total-label">概算合計金額（税込・目安）</div>
+            <div class="sim-total-price" id="totalPrice">8,000円〜</div>
+          </div>
+          <button type="button" class="copy-btn" id="copyQuoteBtn">見積もり文面をコピー</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback"></div>
+      </section>
+
+      <!-- メールフォーム・ご依頼窓口 -->
+      <section class="contact-box" id="contact" aria-label="ご依頼メールフォーム">
+        <h2 class="section-title">ご依頼・お問い合わせ</h2>
+        <div class="contact-lead">ご依頼はこちらから</div>
+        <div class="contact-mail-row">
+          <a class="contact-mail-link" id="directMailLink" href="mailto:lsp.japan74@gmail.com">lsp.japan74@gmail.com</a>
+          <button type="button" class="sub-btn" id="copyMailBtn">アドレスをコピー</button>
+        </div>
+
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="senderName">お名前・活動名</label>
+              <input id="senderName" type="text" placeholder="例：〇〇（歌い手名など）" />
+            </div>
+            <div class="form-field">
+              <label for="senderEmail">ご返信先メールアドレス</label>
+              <input id="senderEmail" type="email" placeholder="example@mail.com" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="inquiryMessage">ご依頼内容・楽曲情報・ご希望納期など</label>
+            <textarea id="inquiryMessage" placeholder="楽曲名・ご希望の納期・ご希望の雰囲気やご相談内容をご記入ください。"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-mail-btn">メールアプリで作成（lsp.japan74@gmail.com）</button>
+            <button type="button" class="sub-btn" id="insertQuoteBtn">見積もり内容を本文に反映</button>
+            <button type="button" class="sub-btn" id="copyFullInquiryBtn">依頼文全体をコピー</button>
+          </div>
+
+          <div class="form-feedback" id="formFeedback"></div>
+          <div class="form-note">
+            ※お使いの端末のメールソフト／メールアプリが起動します。Webメールをご利用の場合は「依頼文全体をコピー」を押して <code>lsp.japan74@gmail.com</code> 宛てに貼り付けてお送りください。
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      お見積もり・ご相談はお気軽にDMまたはメッセージまで！<br />
+      一曲一曲、丁寧に仕上げさせていただきます。
+    </footer>
+  </div>
+
+  <script>
+    const planSelect = document.getElementById("planSelect");
+    const extraTrackInput = document.getElementById("extraTrack");
+    const harmonyGenInput = document.getElementById("harmonyGen");
+    const harmonyGenLabel = document.getElementById("harmonyGenLabel");
+    const collabCountInput = document.getElementById("collabCount");
+    const encodeCheck = document.getElementById("encodeOption");
+    const rush3DaysCheck = document.getElementById("rush3Days");
+    const rush24HoursCheck = document.getElementById("rush24Hours");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const copyBtn = document.getElementById("copyQuoteBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    const copyMailBtn = document.getElementById("copyMailBtn");
+    const inquiryForm = document.getElementById("inquiryForm");
+    const senderNameInput = document.getElementById("senderName");
+    const senderEmailInput = document.getElementById("senderEmail");
+    const inquiryMessageTextarea = document.getElementById("inquiryMessage");
+    const insertQuoteBtn = document.getElementById("insertQuoteBtn");
+    const copyFullInquiryBtn = document.getElementById("copyFullInquiryBtn");
+    const formFeedback = document.getElementById("formFeedback");
+
+    const TARGET_EMAIL = "lsp.japan74@gmail.com";
+
+    function calculateQuote() {
+      const selectedOption = planSelect.options[planSelect.selectedIndex];
+      const basePrice = Number(planSelect.value) || 0;
+      const harmonyRate = Number(selectedOption.dataset.harmonyRate) || 2000;
+      const extraTracks = Math.max(0, Number(extraTrackInput.value) || 0);
+      const harmonyGens = Math.max(0, Number(harmonyGenInput.value) || 0);
+      const collabs = Math.max(0, Number(collabCountInput.value) || 0);
+      const encodeFee = encodeCheck.checked ? 1000 : 0;
+
+      harmonyGenLabel.textContent = `ハモリ生成トラック数（＋${harmonyRate.toLocaleString("ja-JP")}円／本）`;
+
+      const subtotal = basePrice + extraTracks * 1000 + harmonyGens * harmonyRate + encodeFee;
+      const collabMultiplier = 1 + collabs * 0.5;
+      let afterCollab = subtotal * collabMultiplier;
+
+      let rushMultiplier = 1;
+      if (rush24HoursCheck.checked) {
+        rushMultiplier += 0.5;
+      } else if (rush3DaysCheck.checked) {
+        rushMultiplier += 0.3;
+      }
+
+      const finalPrice = Math.round(afterCollab * rushMultiplier);
+      const suffix = rush24HoursCheck.checked ? "円（超特急は要相談）" : "円〜";
+      totalPriceEl.textContent = finalPrice.toLocaleString("ja-JP") + suffix;
+
+      return {
+        planName: selectedOption.dataset.name,
+        extraTracks,
+        harmonyGens,
+        harmonyRate,
+        collabs,
+        encode: encodeCheck.checked,
+        rush3Days: rush3DaysCheck.checked,
+        rush24Hours: rush24HoursCheck.checked,
+        totalText: finalPrice.toLocaleString("ja-JP") + suffix
+      };
+    }
+
+    function buildQuoteText() {
+      const q = calculateQuote();
+      return [
+        "【概算見積もり内容】",
+        `・プラン：${q.planName}`,
+        `・追加トラック：${q.extraTracks}本`,
+        `・ハモリ生成：${q.harmonyGens}本（＋${q.harmonyRate.toLocaleString("ja-JP")}円／本）`,
+        `・エンコード：${q.encode ? "あり（＋1,000円）" : "なし"}`,
+        `・コラボ追加：${q.collabs}人`,
+        `・納期オプション：${q.rush24Hours ? "超特急（24時間以内・要相談）" : q.rush3Days ? "お急ぎ（3日以内）" : "通常（10日前後）"}`,
+        `・概算金額：${q.totalText}`
+      ].join("\n");
+    }
+
+    function buildFullMailBody() {
+      const name = senderNameInput.value.trim() || "（未記入）";
+      const email = senderEmailInput.value.trim() || "（未記入）";
+      const message = inquiryMessageTextarea.value.trim();
+
+      const parts = [
+        "歌ってみたMIXのご依頼・ご相談をお送りします。",
+        "",
+        `お名前・活動名：${name}`,
+        `返信先メール：${email}`,
+        "",
+        buildQuoteText()
+      ];
+
+      if (message) {
+        parts.push("", "【ご依頼内容・備考】", message);
+      }
+
+      return parts.join("\n");
+    }
+
+    [planSelect, extraTrackInput, harmonyGenInput, collabCountInput, encodeCheck, rush3DaysCheck, rush24HoursCheck].forEach((el) => {
+      el.addEventListener("input", calculateQuote);
+      el.addEventListener("change", calculateQuote);
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const text = buildQuoteText().replace("【概算見積もり内容】", "【歌ってみたMIX 見積もり相談】");
+      try {
+        await navigator.clipboard.writeText(text);
+        copyFeedback.textContent = "見積もり文面をコピーしました！DM等に貼り付けてご利用ください。";
+      } catch {
+        copyFeedback.textContent = "コピーに失敗しました。手動で選択してコピーしてください。";
+      }
+    });
+
+    copyMailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(TARGET_EMAIL);
+        formFeedback.textContent = `メールアドレス（${TARGET_EMAIL}）をコピーしました。`;
+      } catch {
+        formFeedback.textContent = `コピーに失敗しました。${TARGET_EMAIL} を手動でコピーしてください。`;
+      }
+    });
+
+    insertQuoteBtn.addEventListener("click", () => {
+      const quoteBlock = buildQuoteText();
+      const current = inquiryMessageTextarea.value.trim();
+      if (current.includes("【概算見積もり内容】")) {
+        formFeedback.textContent = "すでに本文に見積もり内容が含まれています。";
+        return;
+      }
+      inquiryMessageTextarea.value = current ? `${current}\n\n${quoteBlock}` : quoteBlock;
+      formFeedback.textContent = "現在の見積もり内容を本文に反映しました。";
+    });
+
+    copyFullInquiryBtn.addEventListener("click", async () => {
+      const fullText = buildFullMailBody();
+      try {
+        await navigator.clipboard.writeText(fullText);
+        formFeedback.textContent = `依頼文全体をコピーしました。${TARGET_EMAIL} 宛てに貼り付けて送信してください。`;
+      } catch {
+        formFeedback.textContent = "コピーに失敗しました。テキスト欄から手動でコピーしてください。";
+      }
+    });
+
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = senderNameInput.value.trim();
+      const subject = encodeURIComponent(
+        name ? `【歌ってみたMIX依頼】${name}様より` : "【歌ってみたMIX依頼・ご相談】"
+      );
+      const body = encodeURIComponent(buildFullMailBody());
+      window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+      formFeedback.textContent = "メールアプリを起動しました。内容をご確認のうえ送信してください。";
+    });
+
+    calculateQuote();
+  </script>
+</body>
+</html>
